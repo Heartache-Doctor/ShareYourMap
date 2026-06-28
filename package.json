@@ -1,0 +1,18 @@
+{
+  "name": "share-your-map",
+  "version": "0.1.0",
+  "description": "A local-first route-code MVP for sharing Baidu Maps travel places.",
+  "private": false,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "node server/src/index.js",
+    "start": "node server/src/index.js",
+    "start:api": "node server/src/index.js",
+    "build": "node --check server/src/app.js && node --check server/src/index.js && node --check public/src/api-client.js && node --check public/src/author-app.js && node --check public/src/draft-storage.js && node --check public/src/home-app.js && node --check public/src/map-preview.js && node --check public/src/place-list.js && node --check public/src/route-code.js && node --check public/src/runtime-config.js && node --check public/src/viewer-app.js && node --check public/src/viewer-flow.js",
+    "test": "node --test server/test/*.test.js public/src/*.test.js"
+  },
+  "engines": {
+    "node": ">=18.18.0"
+  }
+}

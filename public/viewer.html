@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>查看路线码 - ShareYourMap</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a href="/" class="brand">ShareYourMap</a>
+      <span>查看端</span>
+    </header>
+
+    <main class="viewer-layout">
+      <section class="panel paste-panel">
+        <h1>粘贴路线码</h1>
+        <label>
+          route code
+          <textarea id="route-code-input" rows="7" placeholder="粘贴作者分享的路线码"></textarea>
+        </label>
+        <div class="button-row">
+          <button id="parse-code" class="primary-button" type="button">解析路线码</button>
+          <a class="secondary-link" href="/author.html">生成路线码</a>
+        </div>
+        <p id="parse-status" class="status-line"></p>
+      </section>
+
+      <section id="route-output" class="workspace hidden">
+        <section class="panel route-summary-panel">
+          <div class="panel-title-row">
+            <h2 id="route-title">路线</h2>
+            <button id="copy-places" type="button">复制全部地点</button>
+          </div>
+          <div id="route-meta" class="summary-grid"></div>
+          <p id="copy-status" class="status-line"></p>
+        </section>
+
+        <section class="panel places-panel">
+          <h2>地点顺序</h2>
+          <div id="viewer-places-list" class="places-list"></div>
+        </section>
+
+        <section class="panel segments-panel">
+          <h2>分段导航</h2>
+          <div id="navigation-segments" class="segments-list"></div>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="/src/viewer-app.js"></script>
+  </body>
+</html>

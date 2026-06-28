@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>生成路线码 - ShareYourMap</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a href="/" class="brand">ShareYourMap</a>
+      <span>作者端</span>
+    </header>
+
+    <main class="author-layout">
+      <section class="workspace">
+        <div class="panel route-panel">
+          <h1>生成路线码</h1>
+          <div class="form-grid">
+            <label>
+              路线标题
+              <input id="route-title" type="text" maxlength="80" placeholder="例如：北京胡同半日路线" />
+            </label>
+            <label>
+              当前搜索城市
+              <input id="route-city" type="text" maxlength="30" placeholder="例如：北京" />
+            </label>
+            <label>
+              路线偏好
+              <select id="route-preference">
+                <option value="none">不指定</option>
+                <option value="walk">步行优先</option>
+                <option value="transit">公共交通优先</option>
+                <option value="drive">打车 / 驾车优先</option>
+              </select>
+            </label>
+            <details class="advanced-settings">
+              <summary>地图底图高级设置</summary>
+              <label>
+                浏览器公开百度地图 JS API AK（可选）
+                <input id="browser-ak" type="text" autocomplete="off" placeholder="通常由 BAIDU_MAP_BROWSER_AK 自动提供" />
+              </label>
+              <p id="browser-ak-status" class="meta"></p>
+            </details>
+          </div>
+          <p id="city-warning" class="notice hidden"></p>
+        </div>
+
+        <div class="panel search-panel">
+          <h2>搜索地点</h2>
+          <form id="search-form" class="search-form">
+            <input id="place-keyword" type="search" placeholder="输入地点关键词" />
+            <button type="submit">搜索</button>
+          </form>
+          <p id="search-status" class="status-line"></p>
+          <div id="search-results" class="results-list"></div>
+        </div>
+
+        <div class="panel places-panel">
+          <div class="panel-title-row">
+            <h2>已选地点</h2>
+            <span id="place-count" class="count-label">0 / 15</span>
+          </div>
+          <div id="places-list" class="places-list"></div>
+        </div>
+      </section>
+
+      <aside class="preview-column">
+        <section class="panel map-panel">
+          <div class="panel-title-row">
+            <h2>地图预览</h2>
+            <button id="refresh-preview" class="ghost-button" type="button">刷新</button>
+          </div>
+          <div id="map-preview" class="map-preview"></div>
+          <p id="preview-status" class="status-line"></p>
+        </section>
+
+        <section class="panel output-panel">
+          <h2>路线码</h2>
+          <button id="generate-code" class="primary-button" type="button">生成路线码</button>
+          <label>
+            route code
+            <textarea id="route-code-output" rows="6" readonly></textarea>
+          </label>
+          <label>
+            分享链接
+            <input id="share-link-output" type="text" readonly />
+          </label>
+          <div class="button-row">
+            <button id="copy-code" type="button">复制路线码</button>
+            <button id="copy-link" type="button">复制分享链接</button>
+          </div>
+          <p id="output-status" class="status-line"></p>
+        </section>
+      </aside>
+    </main>
+
+    <script src="/config.js"></script>
+    <script type="module" src="/src/author-app.js"></script>
+  </body>
+</html>
